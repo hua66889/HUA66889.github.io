@@ -1,0 +1,221 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+#game-header {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 100;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 8px;
+    border-radius: 20px;
+}
+
+#score, #level, #length {
+    font-size: 18px;
+    font-weight: bold;
+    color: #e74c3c;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 8px 16px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    pointer-events: auto;
+}
+
+#game-canvas {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* 游戏遮罩层 */
+#game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+#game-overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 开始屏幕 */
+#start-screen, #game-over-screen, #level-complete-screen {
+    text-align: center;
+    color: white;
+    padding: 30px;
+    background: rgba(44, 62, 80, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    max-width: 400px;
+}
+
+/* 开始屏幕 */
+#start-screen h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* 渐变艺术字效果 */
+.gradient-text {
+    background: linear-gradient(135deg, #e74c3c 0%, #f39c12 25%, #2ecc71 50%, #3498db 75%, #9b59b6 100%);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 3s ease infinite;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* 渐变动画 */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+#start-screen p {
+    font-size: 18px;
+    color: #ecf0f1;
+    margin-bottom: 30px;
+}
+
+#game-over-screen h2, #level-complete-screen h2 {
+    font-size: 32px;
+    color: #e74c3c;
+    margin-bottom: 20px;
+}
+
+#final-score {
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: #f1c40f;
+}
+
+/* 按钮样式 */
+.primary-btn {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+    min-width: 150px;
+}
+
+.primary-btn:hover {
+    background: linear-gradient(135deg, #c0392b, #a93226);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(231, 76, 60, 0.6);
+}
+
+/* 隐藏类 */
+.hidden {
+    display: none !important;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    #game-container {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+    }
+    
+    #game-header {
+        top: 5px;
+        left: 5px;
+        right: 5px;
+        padding: 5px;
+    }
+    
+    #score, #level, #length {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+    
+    #start-screen h1 {
+        font-size: 28px;
+    }
+    
+    #start-screen p {
+        font-size: 16px;
+    }
+    
+    .primary-btn {
+        padding: 12px 24px;
+        font-size: 18px;
+    }
+}
+
+/* 像素风格效果 */
+.pixel-border {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* 模糊效果 */
+.blur {
+    filter: blur(5px);
+    transition: filter 0.3s ease;
+}

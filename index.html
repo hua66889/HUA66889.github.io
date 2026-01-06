@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>红果果吃苹果冒险</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="game-header">
+            <div id="score">得分: 0</div>
+            <div id="level">关卡: 1</div>
+            <div id="length">长度: 1</div>
+        </div>
+        <canvas id="game-canvas"></canvas>
+        <div id="game-overlay" class="visible">
+            <div id="start-screen">
+                <h1 class="gradient-text">红果果大冒险</h1>
+                <p>红色毛绒小虫的苹果之旅</p>
+                <button id="start-btn" class="primary-btn">开始游戏</button>
+            </div>
+            <div id="game-over-screen" class="hidden">
+                <h2>游戏结束</h2>
+                <p id="final-score">最终得分: 0</p>
+                <button id="restart-btn" class="primary-btn">重新开始</button>
+            </div>
+            <div id="level-complete-screen" class="hidden">
+                <h2>关卡完成!</h2>
+                <p>准备进入下一关</p>
+                <button id="next-btn" class="primary-btn">下一关</button>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
